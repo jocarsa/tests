@@ -1,0 +1,158 @@
+/* styles.css – Tema claro, limpio y profesional */
+:root{
+  --bg:#f7fafc;              /* fondo general */
+  --card:#ffffff;            /* tarjetas */
+  --text:#0f172a;            /* texto principal */
+  --muted:#64748b;           /* texto secundario */
+  --accent:#2563eb;          /* azul profesional */
+  --accent-2:#1d4ed8;        /* azul hover */
+  --danger:#ef4444;          /* rojo para acciones peligrosas */
+  --ring:rgba(37,99,235,.25);/* halo de foco */
+  --border:#e5e7eb;          /* bordes */
+  --shadow:0 8px 24px rgba(15,23,42,.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #ffffff, transparent 60%),
+    radial-gradient(900px 500px at 90% -20%, #f0f5ff, transparent 60%),
+    var(--bg);
+}
+
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.topbar{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px;
+  background:#ffffffcc;
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.brand{font-weight:700; letter-spacing:.3px}
+
+.container{max-width:1100px; margin:28px auto; padding:0 20px}
+.narrow{max-width:800px; margin:28px auto; padding:0 20px}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.col-2{grid-column:1 / -1}
+.row{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.head{margin:.5rem 0}
+
+.btn{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:600;
+  box-shadow:0 6px 18px var(--ring);
+  transition:transform .05s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover{background:var(--accent-2)}
+.btn:active{transform:translateY(1px)}
+.btn.small{padding:6px 10px; font-size:.9rem}
+.btn.ghost{
+  background:#ffffff;
+  color:var(--text);
+  border:1px solid var(--border);
+  box-shadow:none;
+}
+.btn.danger{
+  background:var(--danger);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(239,68,68,.18);
+}
+
+label{display:block; margin-bottom:10px; font-weight:500}
+input, textarea, select{
+  width:100%;
+  background:#ffffff;
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px 12px;
+  border-radius:10px;
+  outline:none;
+  transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+input:focus, textarea:focus, select:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px var(--ring);
+  background:#fff;
+}
+textarea{min-height:96px; resize:vertical}
+
+.table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.table th, .table td{padding:12px 12px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
+.table th{color:var(--muted); font-weight:600; background:#f9fbff}
+.table tr:hover td{background:#fafcff}
+
+.list{list-style:none; padding:0; margin:0}
+.list li{padding:8px 0; border-bottom:1px dashed var(--border)}
+
+.qa{padding-left:20px}
+.qhead{margin:6px 0}
+.alist{list-style:none; padding:0; margin:0}
+.alist li{padding:6px 0}
+
+.badge{
+  display:inline-block;
+  background:#e7f1ff;
+  color:#1d4ed8;
+  border:1px solid #d6e6ff;
+  font-size:.75rem;
+  padding:2px 6px;
+  border-radius:999px;
+  margin-left:6px
+}
+
+.alert{
+  background:#fff6f6;
+  border:1px solid #ffdddd;
+  color:#9a1a1a;
+  padding:10px 12px;
+  border-radius:10px;
+  margin-bottom:16px
+}
+.ok{
+  background:#f1f8ff;
+  border:1px solid #d6e6ff;
+  color:#0b3c9a;
+  padding:10px 12px;
+  border-radius:10px;
+  margin-bottom:16px
+}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+
+.auth{
+  display:grid; place-items:center; min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 80% -10%, #eef4ff, transparent 60%),
+    var(--bg);
+}
+.auth .card{width:min(420px, 92vw)}
+.auth h1{margin:0}
+
